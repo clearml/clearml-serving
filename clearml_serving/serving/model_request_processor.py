@@ -1190,7 +1190,7 @@ class ModelRequestProcessor(object):
 
         # base_url = self._task._get_app_server() + '/projects/*/models/{model_id}/general'
 
-        # draw all static endpoints
+        # draw static and auto-update endpoints
         # noinspection PyProtectedMember
         for i, ep in enumerate(endpoints):
             serve_url = ep['serving_url']
@@ -1202,7 +1202,7 @@ class ModelRequestProcessor(object):
             )
             sankey_link['source'].append(0)
             sankey_link['target'].append(i + 1)
-            sankey_link['value'].append(1. / len(self._endpoints))
+            sankey_link['value'].append(1. / len(endpoints))
             sankey_node_idx[full_url] = i + 1
 
         # draw all model monitoring
